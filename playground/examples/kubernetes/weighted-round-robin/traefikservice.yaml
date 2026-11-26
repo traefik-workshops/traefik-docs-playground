@@ -1,0 +1,29 @@
+apiVersion: traefik.io/v1alpha1
+kind: TraefikService
+metadata:
+  name: canary
+  namespace: default
+spec:
+  weighted:
+    services:
+      - name: whoami
+        port: 80
+        weight: 3
+      - name: whoami-v2
+        port: 80
+        weight: 1
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: canary
+  namespace: default
+spec:
+  entryPoints:
+    - web
+  routes:
+    - match: Host(`canary.localhost`)
+      kind: Rule
+      services:
+        - name: canary
+          kind: TraefikService

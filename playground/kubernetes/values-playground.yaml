@@ -1,0 +1,16 @@
+# Applied before the workspace's values.yaml. The playground has no
+# kube-proxy and no LoadBalancer, so Traefik runs on the host network.
+hostNetwork: true
+updateStrategy:
+  rollingUpdate:
+    maxUnavailable: 1
+    maxSurge: 0
+ports:
+  web:
+    port: 80
+service:
+  spec:
+    type: ClusterIP
+global:
+  checkNewVersion: false
+  sendAnonymousUsage: false

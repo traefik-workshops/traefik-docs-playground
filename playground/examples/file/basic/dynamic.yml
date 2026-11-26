@@ -1,0 +1,12 @@
+http:
+  routers:
+    whoami:
+      rule: Host(`whoami.localhost`)
+      service: whoami
+
+  services:
+    whoami:
+      loadBalancer:
+        servers:
+          - url: http://127.0.0.1:8081
+          - url: http://127.0.0.1:8082

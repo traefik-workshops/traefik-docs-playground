@@ -1,0 +1,15 @@
+log:
+  level: INFO
+
+accessLog:
+  enabled: true
+
+providers:
+  kubernetesCRD:
+    enabled: true
+  kubernetesIngress:
+    enabled: true
+
+ingressRoute:
+  dashboard:
+    enabled: false

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Traefik Playground</title>
+    <script src="coi.js"></script>
+    <link rel="stylesheet" href="gen/vendor/xterm/xterm.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="gen/vendor/xterm/xterm.js"></script>
+    <script src="gen/vendor/xterm/addon-fit.js"></script>
+    <script src="gen/vendor/monaco/vs/loader.js"></script>
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header class="titlebar">
+      <span class="brand">Traefik Playground</span>
+      <label class="picker">
+        Provider
+        <select id="mode" title="Switching restarts the playground">
+          <option value="file">File</option>
+          <option value="docker">Docker</option>
+          <option value="kubernetes">Kubernetes</option>
+        </select>
+      </label>
+      <label class="picker">
+        Example
+        <select id="example"></select>
+      </label>
+      <span class="spacer"></span>
+      <button id="share" class="secondary" title="Copy a link to this workspace">Share</button>
+      <button id="delete" class="secondary" disabled hidden title="kubectl delete the manifests">Delete</button>
+      <button id="apply" disabled title="Apply the workspace (Ctrl/Cmd+S)">▶ Apply</button>
+    </header>
+
+    <main class="workbench">
+      <nav class="explorer">
+        <div class="section-title">Explorer</div>
+        <div class="folder">⌄ TRAEFIK</div>
+        <ul id="config-files" class="files"></ul>
+        <div class="folder">⌄ WORKSPACE</div>
+        <ul id="files" class="files"></ul>
+        <p id="mode-help" class="mode-help muted"></p>
+      </nav>
+
+      <section class="center">
+        <div class="editor-area">
+          <div id="tabs" class="tabs"></div>
+          <div id="editor" class="editor"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-tabs">
+            <button class="panel-tab active" data-panel="terminal">Terminal</button>
+            <button class="panel-tab" data-panel="output">Output</button>
+          </div>
+          <div class="panel-body">
+            <div id="terminal" class="term" data-panel="terminal"></div>
+            <div id="output" class="term inactive" data-panel="output"></div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="logs">
+        <div class="section-title">Traefik logs</div>
+        <div id="logs" class="term"></div>
+      </aside>
+    </main>
+
+    <footer class="statusbar">
+      <span id="status">Starting…</span>
+      <span class="spacer"></span>
+      <span id="downloads"></span>
+    </footer>
+
+    <div id="overlay" class="overlay">
+      <div class="card">
+        <h1 id="overlay-title">Booting the playground</h1>
+        <p id="overlay-step">Loading…</p>
+        <progress id="overlay-progress" max="1" value="0"></progress>
+        <p id="overlay-detail" class="muted"></p>
+      </div>
+    </div>
+
+    <dialog id="share-dialog" class="card">
+      <h1>Share this experiment</h1>
+      <p class="muted">The link holds the provider and every workspace file. Opening it boots the same playground.</p>
+      <input id="share-url" type="text" readonly />
+      <div class="dialog-actions">
+        <span id="share-note" class="muted"></span>
+        <span class="spacer"></span>
+        <button id="share-copy">Copy</button>
+        <button id="share-close" class="secondary">Close</button>
+      </div>
+    </dialog>
+  </body>
+</html>
